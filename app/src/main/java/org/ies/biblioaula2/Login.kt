@@ -1,5 +1,6 @@
 package org.ies.biblioaula2
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -40,14 +41,14 @@ class Login : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             BiblioAulaTheme {
-                PantallaLogin()
+                PantallaLogin { startActivity(Intent(this, Register::class.java)) }
             }
         }
     }
 }
 
 @Composable
-fun PantallaLogin() {
+fun PantallaLogin(abrirRegistro: () -> Unit = {}) {
     var correo by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
     var verContrasena by remember { mutableStateOf(false) }
@@ -120,6 +121,9 @@ fun PantallaLogin() {
 
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = mensaje)
+            Button(onClick = abrirRegistro) {
+                Text("Ir al registro")
+            }
         }
     }
 }

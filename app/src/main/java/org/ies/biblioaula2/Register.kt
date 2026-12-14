@@ -42,14 +42,14 @@ class Register : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             BiblioAulaTheme {
-                PantallaRegistro()
+                PantallaRegistro { finish() }
             }
         }
     }
 }
 
 @Composable
-fun PantallaRegistro() {
+fun PantallaRegistro(volver: () -> Unit = {}) {
     val tiposUsuario = listOf("Alumno", "Profesor", "Bibliotecario")
 
     var nombre by remember { mutableStateOf("") }
@@ -167,6 +167,9 @@ fun PantallaRegistro() {
 
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = mensaje)
+            Button(onClick = volver) {
+                Text("Volver al login")
+            }
         }
     }
 }
