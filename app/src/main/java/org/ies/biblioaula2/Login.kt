@@ -106,9 +106,9 @@ fun PantallaLogin(abrirRegistro: () -> Unit = {}) {
 
             Button(
                 onClick = {
-                    if (correo == "" || contrasena == "") {
+                    if (correo.isBlank() || contrasena.isBlank()) {
                         mensaje = "Escribe tu correo y tu contraseña"
-                    } else if (correo == "admin@biblioaula2.com" && contrasena == "admin123") {
+                    } else if (correo.trim() == "admin@biblioaula2.com" && contrasena == "admin123") {
                         mensaje = "¡Hola! Has entrado en BiblioAula2"
                     } else {
                         mensaje = "El correo o la contraseña no son correctos"

@@ -148,7 +148,7 @@ fun PantallaRegistro(volver: () -> Unit = {}) {
 
             Button(
                 onClick = {
-                    if (nombre == "" || correo == "" || contrasena == "" || repetirContrasena == "") {
+                    if (nombre.isBlank() || correo.isBlank() || contrasena.isBlank() || repetirContrasena.isBlank()) {
                         mensaje = "Tienes que rellenar todos los campos"
                     } else if (!correo.contains("@")) {
                         mensaje = "El correo tiene que llevar @"
